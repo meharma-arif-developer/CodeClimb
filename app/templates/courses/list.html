@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "partials/course_card.html" import course_card %}
+{% block title %}Courses{% endblock %}
+{% block main %}<section class="page-hero"><div class="container"><div class="eyebrow text-info">Learn</div><h1>Courses</h1><p class="lead mb-0">Pick any course you like and enroll. Every lesson has an example and an auto-checked quiz.</p></div></section>
+<main class="container py-5">{% include "partials/flashes.html" %}
+<div class="d-flex flex-wrap gap-2 mb-4"><a class="chip {{ 'active' if not lang }}" href="{{ url_for('courses.course_list') }}">All</a>{% for l in langs %}<a class="chip {{ 'active' if l == lang }}" href="{{ url_for('courses.course_list', lang=l) }}">{{ l }}</a>{% endfor %}</div>
+<div class="row g-3">{% for c, (total, n, pct), enrolled in rows %}<div class="col-md-6 col-lg-4">{{ course_card(c, pct if current_user.is_authenticated and enrolled else None, n ~ '/' ~ total ~ ' lessons completed', enrolled) }}</div>
+{% else %}<div class="col"><div class="alert alert-info">No courses are available yet.</div></div>{% endfor %}</div></main>{% endblock %}

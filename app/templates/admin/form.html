@@ -1,0 +1,11 @@
+{% extends "admin/layout.html" %}
+{% block page %}<h1 class="h4 mb-3">{{ 'Edit' if obj else 'New' }} {{ cfg.title[:-1] }}</h1>{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post" novalidate><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% for f in fields %}<div class="mb-3">
+{% if f.kind == 'bool' %}<div class="form-check"><input class="form-check-input" type="checkbox" name="{{ f.name }}" id="{{ f.name }}" {{ 'checked' if f.value }}><label class="form-check-label" for="{{ f.name }}">{{ f.label }}</label></div>
+{% else %}<label class="form-label" for="{{ f.name }}">{{ f.label }}</label>
+{% if f.kind in ('area', 'area!') %}<textarea class="form-control font-monospace" rows="5" name="{{ f.name }}" id="{{ f.name }}">{{ f.value }}</textarea>
+{% elif f.kind in ('select', 'fk') %}<select class="form-select" name="{{ f.name }}" id="{{ f.name }}">{% for v, l in f.options %}<option value="{{ v }}" {{ 'selected' if v|string == f.value|string }}>{{ l }}</option>{% endfor %}</select>
+{% else %}<input class="form-control" type="{{ 'datetime-local' if f.kind == 'datetime' else 'text' }}" name="{{ f.name }}" id="{{ f.name }}" value="{{ f.value }}">{% endif %}{% endif %}
+{% if f.error %}<div class="text-danger small">{{ f.error }}</div>{% endif %}</div>{% endfor %}
+<button class="btn btn-primary">Save</button> <a class="btn btn-link" href="{{ url_for('admin.entity_list', entity=entity) }}">Cancel</a></form>{% endblock %}

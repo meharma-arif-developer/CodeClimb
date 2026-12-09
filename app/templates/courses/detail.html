@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block main %}<section class="page-hero"><div class="container"><span class="lang-chip mb-3">{{ course.language }}</span><h1>{{ course.title }}</h1><p class="lead">{{ course.description }}</p>
+<div class="d-flex flex-wrap gap-3 align-items-center"><span class="small" style="color:#9FB0D9">{{ course.difficulty }} · {{ course.topics|length }} topics</span>
+{% if current_user.is_authenticated %}{% if enrolled %}<span class="badge text-bg-success">Enrolled</span><form method="post" action="{{ url_for('courses.unenroll', slug=course.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-light">Leave course</button></form>
+{% else %}<form method="post" action="{{ url_for('courses.enroll', slug=course.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-primary">Enroll in this course</button></form>{% endif %}
+{% else %}<a class="btn btn-primary" href="{{ url_for('auth.login', next=request.path) }}">Log in to enroll</a>{% endif %}</div></div></section>
+<main class="container py-5" style="max-width:860px">{% include "partials/flashes.html" %}
+{% if current_user.is_authenticated and enrolled %}<div class="mb-4"><div class="d-flex justify-content-between small"><span>Your progress</span><span>{{ stats[1] }}/{{ stats[0] }} lessons ({{ stats[2] }}%)</span></div><div class="progress"><div class="progress-bar" style="width:{{ stats[2] }}%"></div></div></div>{% endif %}
+<h2 class="h4 mb-3">Curriculum</h2><div class="d-grid gap-2">{% for t in course.topics %}{% for l in t.lessons %}
+<a class="cc-card lift d-flex align-items-center gap-3 p-3 text-decoration-none" href="{{ url_for('courses.lesson_view', lesson_id=l.id) }}"><span class="step-no">{{ loop.index if False else t.order_index }}</span><span class="me-auto"><span class="text-dark fw-semibold">{{ t.title }}</span><br><small class="text-secondary">{{ t.description }}</small></span>{% if l.id in done %}<span class="badge text-bg-success">Done</span>{% endif %}</a>{% endfor %}{% endfor %}</div></main>{% endblock %}

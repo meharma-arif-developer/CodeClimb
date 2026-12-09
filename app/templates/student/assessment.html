@@ -1,0 +1,8 @@
+{% extends "student/layout.html" %}
+{% block page %}<h1 class="h3">{{ a.title }}</h1>
+{% if att.submitted_at %}<div class="alert alert-info">Finished. Score: <strong>{{ att.score }}/{{ att.total }}</strong></div>
+{% else %}<p>Time left: <strong id="timer" data-remaining="{{ remaining }}"></strong></p>{% endif %}
+<div class="list-group mb-3">{% for q in qs %}<a class="list-group-item list-group-item-action d-flex justify-content-between" href="{{ url_for('challenges.workspace', slug=q.challenge.slug) }}">{{ loop.index }}. {{ q.challenge.title }}<span class="badge {{ 'text-bg-success' if q.challenge_id in solved else 'text-bg-secondary' }}">{{ 'Solved' if q.challenge_id in solved else 'Not yet' }}</span></a>{% endfor %}</div>
+{% if not att.submitted_at %}<p class="small text-secondary">Only solutions accepted during your time window count. Submit each solution in the workspace, then finish here.</p>
+<form method="post" action="{{ url_for('assessments.finish', aid=a.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-primary">Finish assessment</button></form>
+<script>(function(){const t=document.getElementById("timer");let s=parseInt(t.dataset.remaining,10);function f(){t.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}f();const i=setInterval(function(){s--;if(s<=0){clearInterval(i);location.reload();return;}f();},1000);})();</script>{% endif %}{% endblock %}

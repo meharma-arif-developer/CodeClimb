@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Playground{% endblock %}
+{% block main %}<main class="container-fluid px-lg-4 py-4">{% include "partials/flashes.html" %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h1 class="h3 mb-0">Playground</h1><span class="text-secondary small">Write HTML, CSS and JavaScript and see the result instantly. It runs in your browser, inside a sandbox, and is saved on this device.</span></div>
+<div class="d-flex gap-2"><select id="tpl" class="form-select form-select-sm w-auto"><option value="hello">Hello page</option><option value="flex">Flexbox cards</option><option value="counter">Click counter</option></select><button id="pg-load" class="btn btn-outline-secondary btn-sm">Load template</button></div></div>
+<div class="row g-3"><div class="col-lg-6 d-grid gap-3 align-content-start">
+{% for id, label, rows in [('html','HTML',8),('css','CSS',6),('js','JavaScript',6)] %}<div><div class="small fw-semibold mb-1">{{ label }}</div><textarea id="pg-{{ id }}" class="form-control font-monospace pg-box" rows="{{ rows }}" spellcheck="false"></textarea></div>{% endfor %}</div>
+<div class="col-lg-6"><div class="small fw-semibold mb-1">Result</div><iframe id="pg-frame" class="pg-frame" sandbox="allow-scripts" title="Result"></iframe></div></div></main>
+<script src="{{ url_for('static', filename='js/playground.js') }}"></script>{% endblock %}

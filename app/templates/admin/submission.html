@@ -1,0 +1,2 @@
+{% extends "admin/layout.html" %}
+{% block page %}<h1 class="h4">Submission #{{ s.id }}</h1><p>{{ s.user.username }} · {{ s.challenge.title }} · <strong>{{ s.status }}</strong> · {{ s.passed_tests }}/{{ s.total_tests }} tests · {{ s.time_ms }} ms</p><pre class="p-3 rounded text-light" style="background:#0B1020"><code>{{ s.source_code }}</code></pre>{% endblock %}

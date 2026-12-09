@@ -1,0 +1,5 @@
+{% extends "student/layout.html" %}
+{% block title %}Achievements{% endblock %}
+{% block page %}
+<h1 class="h3 mb-4">Achievements</h1><div class="row g-3">{% for a in items %}<div class="col-md-4"><div class="card cc-card {{ '' if a.id in earned else 'opacity-50' }}"><div class="card-body"><h2 class="h6">{{ a.name }}</h2><p class="small mb-1">{{ a.description }}</p><span class="badge {{ 'text-bg-success' if a.id in earned else 'text-bg-secondary' }}">{{ 'Earned' if a.id in earned else 'Locked' }}</span></div></div></div>{% else %}<div class="col"><div class="text-secondary p-3 border rounded bg-white">Achievements will appear here once they are set up (Phase 6/7).</div></div>{% endfor %}</div>
+{% endblock %}

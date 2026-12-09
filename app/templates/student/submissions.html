@@ -1,0 +1,6 @@
+{% extends "student/layout.html" %}
+{% block title %}Submissions{% endblock %}
+{% block page %}
+<h1 class="h3 mb-4">Submissions</h1>{% set rows = pg.items %}{% if rows %}<table class="table table-sm bg-white align-middle"><thead><tr><th>Challenge</th><th>Status</th><th>Tests</th><th>Time</th><th>Date</th></tr></thead><tbody>
+{% for x in rows %}<tr><td>{{ x.challenge.title }}</td><td><span class="badge {{ 'text-bg-success' if x.status == 'Accepted' else 'text-bg-danger' }}">{{ x.status }}</span></td><td>{{ x.passed_tests }}/{{ x.total_tests }}</td><td>{{ x.time_ms ~ ' ms' if x.time_ms is not none else '-' }}</td><td>{{ x.created_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>{% endfor %}</tbody></table>{% if pg.has_next %}<a href="?page={{ pg.next_num }}">Older</a>{% endif %}{% else %}<div class="text-secondary p-3 border rounded bg-white">You have not submitted any solutions yet.</div>{% endif %}
+{% endblock %}

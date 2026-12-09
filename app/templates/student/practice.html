@@ -1,0 +1,5 @@
+{% extends "student/layout.html" %}
+{% block title %}Practice{% endblock %}
+{% block page %}
+<h1 class="h3 mb-4">Practice</h1>{% for c in challenges %}<div class="card cc-card mb-2"><div class="card-body"><a href="{{ url_for('challenges.workspace', slug=c.slug) }}">{{ c.title }}</a> <span class="badge text-bg-secondary">{{ c.difficulty }}</span> <span class="text-secondary small">{{ c.points }} pts</span></div></div>{% else %}<div class="text-secondary p-3 border rounded bg-white">No coding challenges yet. They will be added together with the coding workspace (Phase 5).</div>{% endfor %}
+{% endblock %}

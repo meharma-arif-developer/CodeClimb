@@ -1,0 +1,5 @@
+{% extends "student/layout.html" %}
+{% block title %}My Courses{% endblock %}
+{% block page %}
+<h1 class="h3 mb-4">My Courses</h1>{% for c in rows %}<div class="card cc-card mb-3"><div class="card-body"><h2 class="h5">{{ c.course.title }}</h2><div class="progress mb-2" style="height:8px"><div class="progress-bar" style="width:{{ c.pct }}%"></div></div><small class="text-secondary">{{ c.done }}/{{ c.total }} lessons completed</small><div class="mt-2"><a class="btn btn-primary btn-sm" href="{{ url_for('courses.course_detail', slug=c.course.slug) }}">{{ 'Continue' if c.done else 'Start' }}</a></div></div></div>{% else %}<div class="text-secondary p-3 border rounded bg-white">You have not enrolled in any course yet. Browse courses and press Enroll.</div>{% endfor %}<a class="btn btn-outline-primary btn-sm mt-2" href="{{ url_for('courses.course_list') }}">Browse all courses</a>
+{% endblock %}

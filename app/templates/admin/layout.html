@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block main %}
+{% set icons = {"Dashboard":"layout-dashboard","Students":"users","Courses":"book-open","Topics":"layers","Lessons":"file-text","Challenges":"code-2","Test Cases":"check-square","Hints":"lightbulb","Achievements":"award","Assessments":"timer","Assessment Questions":"help-circle","Submissions":"list-checks","Attempts":"clipboard-list","Similarity":"copy","Quiz Questions":"help-circle","Reports":"bar-chart-3","Settings":"settings"} %}
+{% set groups = [("Overview", [(url_for('admin.dashboard'),'Dashboard'),(url_for('admin.students'),'Students')]), ("Content", ents),
+ ("Review", [(url_for('admin.submissions'),'Submissions'),(url_for('admin.assessment_attempts'),'Attempts'),(url_for('admin.similarity'),'Similarity'),(url_for('admin.reports'),'Reports'),(url_for('admin.settings'),'Settings')])] %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <button class="btn btn-outline-light btn-sm w-100 d-md-none mb-2" data-bs-toggle="collapse" data-bs-target="#sidenav">Menu</button>
+    <div id="sidenav" class="collapse d-md-block">
+      {% for label, items in groups %}<div class="side-label">{{ label }}</div>
+      {% for href, text in items %}<a class="side-link {{ 'active' if request.path.startswith(href) }}" href="{{ href }}"><i data-lucide="{{ icons.get(text, 'circle') }}"></i>{{ text }}</a>{% endfor %}{% endfor %}
+      <div class="side-user">Admin: {{ current_user.username }}</div>
+    </div>
+  </aside>
+  <div class="app-main"><div class="inner">{% include "partials/flashes.html" %}{% block page %}{% endblock %}</div></div>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}

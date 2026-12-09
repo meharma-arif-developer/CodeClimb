@@ -1,0 +1,6 @@
+{% extends "admin/layout.html" %}
+{% block page %}<div class="d-flex justify-content-between mb-3"><h1 class="h4">{{ cfg.title }}</h1><a class="btn btn-primary btn-sm" href="{{ url_for('admin.entity_new', entity=entity) }}">New</a></div>
+{% if rows %}<div class="table-responsive"><table class="table table-sm bg-white align-middle"><thead><tr>{% for c in cfg.cols %}<th>{{ c.replace('.', ' ').replace('_', ' ').title() }}</th>{% endfor %}<th></th></tr></thead><tbody>
+{% for oid, vals in rows %}<tr>{% for v in vals %}<td>{{ v }}</td>{% endfor %}<td class="text-nowrap"><a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin.entity_edit', entity=entity, oid=oid) }}">Edit</a>
+<form class="d-inline" method="post" action="{{ url_for('admin.entity_delete', entity=entity, oid=oid) }}" onsubmit="return confirm('Delete this item?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-danger btn-sm">Delete</button></form></td></tr>{% endfor %}</tbody></table></div>
+{% if pg.has_next %}<a href="?page={{ pg.next_num }}">Next page</a>{% endif %}{% else %}<div class="p-3 border rounded bg-white text-secondary">Nothing here yet.</div>{% endif %}{% endblock %}

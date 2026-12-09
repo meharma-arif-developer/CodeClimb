@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}<div style="max-width:820px" class="mx-auto">
+<a class="small" href="{{ url_for('courses.course_detail', slug=lesson.topic.course.slug) }}">&larr; {{ lesson.topic.course.title }}</a>
+<h1 class="h2 mt-2 mb-1">{{ lesson.title }}</h1><span class="lang-chip">{{ lesson.topic.course.language }}</span>
+{% if lesson.objectives %}<div class="cc-card p-3 mt-4"><div class="eyebrow mb-1">You will learn</div><ul class="mb-0">{% for o in lesson.objectives.splitlines() %}<li>{{ o }}</li>{% endfor %}</ul></div>{% endif %}
+<h2 class="h5 mt-4">Explanation</h2><p>{{ lesson.content }}</p>
+{% if lesson.example_code %}<h2 class="h5 mt-4">Example</h2><pre class="p-3 rounded text-light" style="background:#0B1020"><code>{{ lesson.example_code }}</code></pre>{% endif %}
+{% if lesson.topic.course.language in ['HTML', 'CSS', 'JavaScript'] %}<a class="btn btn-outline-primary btn-sm" href="{{ url_for('main.playground') }}">Try it in the Playground</a>{% endif %}
+{% if lesson.expected_output %}<h2 class="h5 mt-4">Expected output</h2><pre class="p-3 rounded bg-white border"><code>{{ lesson.expected_output }}</code></pre>{% endif %}
+{% if lesson.common_mistakes %}<h2 class="h5 mt-4">Common mistakes</h2><ul>{% for m in lesson.common_mistakes.splitlines() %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}
+{% if lesson.topic.challenges %}<h2 class="h5 mt-4">Practice challenges</h2>{% for c in lesson.topic.challenges if c.is_published %}<a class="d-block" href="{{ url_for('challenges.workspace', slug=c.slug) }}">{{ c.title }} ({{ c.difficulty }})</a>{% endfor %}{% endif %}
+{% if lesson.quiz %}<div class="cc-card p-4 mt-4"><h2 class="h5">Quick quiz <span class="small text-secondary fw-normal">checked automatically</span></h2>
+{% if current_user.is_authenticated %}<form method="post" action="{{ url_for('courses.lesson_quiz', lesson_id=lesson.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% for q in lesson.quiz %}<p class="fw-semibold mb-2">{{ q.question }}</p>{% for letter, text in q.options %}<div class="form-check"><input class="form-check-input" type="radio" name="q{{ q.id }}" id="q{{ q.id }}{{ letter }}" value="{{ letter }}" {{ 'checked' if results and results[q.id][0] == letter }}><label class="form-check-label" for="q{{ q.id }}{{ letter }}">{{ text }}</label></div>{% endfor %}
+{% if results %}{% if results[q.id][1] %}<div class="text-success small mt-2">Correct!</div>{% else %}<div class="text-danger small mt-2">Not quite. Try again.</div>{% endif %}{% if q.explanation %}<div class="small text-secondary">{{ q.explanation }}</div>{% endif %}{% endif %}{% endfor %}
+<button class="btn btn-primary mt-3">Check answers</button></form>{% else %}<a class="btn btn-outline-primary" href="{{ url_for('auth.login', next=request.path) }}">Log in to take the quiz</a>{% endif %}</div>{% endif %}
+<div class="mt-4">{% if done %}<span class="badge text-bg-success fs-6">Completed</span>
+{% elif current_user.is_authenticated %}<form method="post" action="{{ url_for('courses.lesson_complete', lesson_id=lesson.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-primary">Mark as completed</button></form>
+{% else %}<a class="btn btn-outline-primary" href="{{ url_for('auth.login', next=request.path) }}">Log in to track progress</a>{% endif %}</div>
+<div class="d-flex justify-content-between mt-4">{% if prev %}<a href="{{ url_for('courses.lesson_view', lesson_id=prev.id) }}">&larr; {{ prev.title }}</a>{% else %}<span></span>{% endif %}{% if nxt %}<a href="{{ url_for('courses.lesson_view', lesson_id=nxt.id) }}">{{ nxt.title }} &rarr;</a>{% endif %}</div></div>{% endblock %}

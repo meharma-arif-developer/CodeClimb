@@ -1,0 +1,6 @@
+{% extends "admin/layout.html" %}
+{% block page %}<h1 class="h4">{{ u.username }}</h1><p class="text-secondary">{{ u.email }} · joined {{ u.created_at.strftime('%d %b %Y') }} · {{ 'Active' if u.is_active_account else 'Disabled' }}</p>
+<p>Points: <strong>{{ s.points }}</strong> · Streak: {{ s.streak }} · Solved: {{ s.solved }} · Success rate: {{ s.success_rate ~ '%' if s.success_rate is not none else 'n/a' }}</p>
+<h2 class="h6">Course progress</h2>{% for c in s.courses %}<p class="mb-1">{{ c.course.title }}: {{ c.done }}/{{ c.total }}</p>{% endfor %}
+<h2 class="h6 mt-3">Weak topics</h2><ul>{% for w in s.weak %}<li>{{ w.topic }} ({{ w.failed }}/{{ w.attempts }} failed)</li>{% else %}<li class="text-secondary">None detected.</li>{% endfor %}</ul>
+<form method="post" action="{{ url_for('admin.student_toggle', uid=u.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-danger btn-sm">{{ 'Disable' if u.is_active_account else 'Enable' }} account</button></form>{% endblock %}

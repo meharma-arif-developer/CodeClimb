@@ -1,0 +1,7 @@
+{% macro course_card(c, pct=None, done_text=None, enrolled=False) %}
+<a class="cc-card lift d-block p-4 h-100 text-decoration-none" href="{{ url_for('courses.course_detail', slug=c.slug) }}">
+  <div class="d-flex justify-content-between align-items-start mb-3"><span class="lang-chip">{{ c.language }}</span>{% if enrolled %}<span class="badge text-bg-success">Enrolled</span>{% endif %}</div>
+  <h3 class="h5 text-dark">{{ c.title }}</h3><p class="small text-secondary">{{ c.description }}</p>
+  <div class="small text-secondary d-flex gap-3"><span>{{ c.difficulty }}</span><span>{{ c.topics|length }} topics</span></div>
+  {% if pct is not none %}<div class="progress mt-3"><div class="progress-bar" style="width:{{ pct }}%"></div></div><div class="small text-secondary mt-1">{{ done_text }}</div>{% endif %}
+</a>{% endmacro %}

@@ -1,0 +1,7 @@
+{% extends "student/layout.html" %}
+{% block title %}My Progress{% endblock %}
+{% block page %}
+<h1 class="h3 mb-4">My Progress</h1><div class="card cc-card p-3 mb-4"><canvas id="act" height="90"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>window.Chart && new Chart(document.getElementById("act"),{type:"bar",data:{labels:{{ s.activity.labels|tojson }},datasets:[{label:"Activities",data:{{ s.activity.data|tojson }},backgroundColor:"#3B82F6"}]},options:{scales:{y:{beginAtZero:true,ticks:{precision:0}}},plugins:{legend:{display:false}}}});</script></div><h2 class="h5">Weak topics</h2><ul class="list-group mb-4">{% for w in s.weak %}<li class="list-group-item d-flex justify-content-between">{{ w.topic }}<span class="text-danger">{{ w.failed }}/{{ w.attempts }} failed</span></li>{% else %}<li class="list-group-item text-secondary">No weak topics detected yet.</li>{% endfor %}</ul><h2 class="h5">Courses</h2>{% for c in s.courses %}<p>{{ c.course.title }}: {{ c.done }}/{{ c.total }} lessons ({{ c.pct }}%)</p>{% endfor %}
+{% endblock %}

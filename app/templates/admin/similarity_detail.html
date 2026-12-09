@@ -1,0 +1,6 @@
+{% extends "admin/layout.html" %}
+{% block page %}<h1 class="h4">Compare submissions ({{ (score * 100)|round|int }}% similar)</h1>
+<div class="row g-3"><div class="col-lg-6"><h2 class="h6">{{ s.user.username }} (flagged)</h2><pre class="p-3 rounded bg-white border"><code>{{ s.source_code }}</code></pre></div>
+<div class="col-lg-6"><h2 class="h6">{{ other.user.username if other else 'No match' }}</h2><pre class="p-3 rounded bg-white border"><code>{{ other.source_code if other else '' }}</code></pre></div></div>
+<form method="post" action="{{ url_for('admin.similarity_review', sid=s.id) }}" class="d-flex gap-2"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button name="decision" value="cleared" class="btn btn-outline-success btn-sm">Reviewed: no concern</button><button name="decision" value="follow_up" class="btn btn-outline-warning btn-sm">Needs a conversation</button></form>{% endblock %}

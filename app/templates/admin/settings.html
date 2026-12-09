@@ -1,0 +1,2 @@
+{% extends "admin/layout.html" %}
+{% block page %}<h1 class="h4 mb-3">System settings and status</h1><table class="table bg-white w-auto">{% for k, v in rows %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table><p class="small text-secondary">Settings are changed in the <code>.env</code> file, then restart the app.</p>{% endblock %}

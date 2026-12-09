@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "partials/course_card.html" import course_card %}
+{% block main %}<main class="container pt-4 pb-0">{% include "partials/flashes.html" %}
+<section class="hero">
+  <span class="pill">Learn It. Code It. Prove It.</span>
+  <h1>Learn Programming. Practice Daily. Become a Better Developer.</h1>
+  <p class="lead">CodeClimb teaches programming with structured lessons, hands-on coding practice and progress you can measure.</p>
+  <div class="d-flex gap-2 justify-content-center flex-wrap"><a class="btn btn-primary btn-lg px-4" href="{{ url_for('auth.register') }}">Start Learning</a><a class="btn btn-outline-light btn-lg px-4" href="{{ url_for('courses.course_list') }}">Explore Courses</a></div>
+  <div class="code-window"><div class="bar"><span class="text-danger">&#9679;</span> <span class="text-warning">&#9679;</span> <span class="text-success">&#9679;</span> &nbsp; main.cpp</div>
+<pre><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">using namespace</span> std;
+
+<span class="k">int</span> <span class="n">main</span>() {
+    <span class="k">int</span> a, b;
+    cin &gt;&gt; a &gt;&gt; b;
+    cout &lt;&lt; a + b &lt;&lt; endl;  <span class="c">// Accepted</span>
+}</code></pre></div>
+  <p class="small mt-3 mb-0" style="color:#7C89AB">Illustrative preview of the coding workspace.</p>
+</section>
+{% if stats %}<section class="mt-4"><div class="row g-3 text-center">{% for l, n in stats %}<div class="col-4"><div class="cc-card py-3"><div class="h2 mb-0">{{ n }}</div><div class="small text-secondary">{{ l }}</div></div></div>{% endfor %}</div></section>{% endif %}
+<section class="mt-5"><div class="eyebrow">Features</div><h2 class="mb-4">Everything you need to learn by doing</h2>
+  <div class="row g-3">{% set ic = ['book-open','code-2','shield-check','lightbulb','trophy','target','terminal','list-checks'] %}{% for t, d in features %}<div class="col-md-6 col-lg-3"><div class="cc-card lift p-4 h-100"><div class="icon-box"><i data-lucide="{{ ic[loop.index0] }}"></i></div><h3 class="h6">{{ t }}</h3><p class="small text-secondary mb-0">{{ d }}</p></div></div>{% endfor %}</div></section>
+<section class="mt-5"><div class="eyebrow">Courses</div><h2 class="mb-4">Popular courses</h2>
+  <div class="row g-3">{% for c in courses %}<div class="col-md-6 col-lg-4">{{ course_card(c) }}</div>{% else %}<p class="text-secondary">No courses published yet.</p>{% endfor %}</div><div class="mt-3"><a href="{{ url_for('courses.course_list') }}">See all courses &rarr;</a></div></section>
+<section class="mt-5"><div class="eyebrow">How it works</div><h2 class="mb-4">Your learning journey</h2><div class="row g-3">{% for n, t, d in [(1,"Learn","Read a short lesson with an example."),(2,"Practice","Solve a challenge in the editor."),(3,"Get feedback","See the verdict, use hints, fix mistakes."),(4,"Level up","Earn points, streaks and badges.")] %}
+<div class="col-md-3"><div class="cc-card p-4 h-100"><div class="eyebrow">Step {{ n }}</div><h3 class="h5">{{ t }}</h3><p class="mb-0 text-secondary small">{{ d }}</p></div></div>{% endfor %}</div></section>
+<section class="mt-5" style="max-width:760px"><div class="eyebrow">FAQ</div><h2 class="mb-3">Questions</h2><div class="d-grid gap-2">
+  <details><summary>Is CodeClimb free?</summary><p class="mt-2 mb-0 text-secondary">It is a university project and free to use.</p></details>
+  <details><summary>Do I need programming experience?</summary><p class="mt-2 mb-0 text-secondary">No. The first course starts from zero.</p></details>
+  <details><summary>How is my code checked?</summary><p class="mt-2 mb-0 text-secondary">It runs in an isolated Judge0 sandbox against sample and hidden tests.</p></details></div></section>
+<section class="cta-band mt-5"><h2 class="text-white">Ready to start climbing?</h2><p style="color:#B8C2DC">Create a free account and write your first program today.</p><a class="btn btn-primary btn-lg px-4" href="{{ url_for('auth.register') }}">Get Started</a></section>
+</main>{% endblock %}

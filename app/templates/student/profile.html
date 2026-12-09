@@ -1,0 +1,8 @@
+{% extends "student/layout.html" %}
+{% block title %}Profile{% endblock %}
+{% block page %}
+<h1 class="h3 mb-4">Profile</h1><dl class="row"><dt class="col-sm-3">Username</dt><dd class="col-sm-9">{{ current_user.username }}</dd><dt class="col-sm-3">Email</dt><dd class="col-sm-9">{{ current_user.email }}</dd><dt class="col-sm-3">Member since</dt><dd class="col-sm-9">{{ current_user.created_at.strftime('%d %b %Y') }}</dd><dt class="col-sm-3">Longest streak</dt><dd class="col-sm-9">{{ current_user.longest_streak }} days</dd></dl>
+<h2 class="h5 mt-4">Change password</h2>
+{% from "partials/field.html" import field %}
+<form method="post" novalidate style="max-width:420px">{{ form.hidden_tag() }}{{ field(form.current) }}{{ field(form.password) }}{{ field(form.confirm) }}<button class="btn btn-primary">Change password</button></form>
+{% endblock %}

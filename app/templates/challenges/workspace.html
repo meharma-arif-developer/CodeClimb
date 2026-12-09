@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ c.title }}{% endblock %}
+{% block main %}<main class="container-fluid px-lg-4 py-4">{% include "partials/flashes.html" %}
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<div class="row g-3">
+  <div class="col-lg-5"><div class="card cc-card"><div class="card-body">
+    <h1 class="h4">{{ c.title }}</h1>
+    <span class="badge text-bg-secondary">{{ c.difficulty }}</span> <span class="badge text-bg-light border">{{ c.points }} pts</span>
+    <p class="mt-3" style="white-space:pre-line">{{ c.description }}</p>
+    {% if c.constraints %}<h2 class="h6">Constraints</h2><p style="white-space:pre-line">{{ c.constraints }}</p>{% endif %}
+    <h2 class="h6">Examples</h2>
+    {% for t in samples %}<div class="small text-secondary">Input</div><pre class="bg-light p-2 rounded">{{ t.input_data or '(none)' }}</pre><div class="small text-secondary">Output</div><pre class="bg-light p-2 rounded">{{ t.expected_output }}</pre>{% endfor %}
+    <button id="btn-hint" class="btn btn-outline-secondary btn-sm mt-2">Get next hint</button><div id="hints" class="mt-2">{% for h in shown_hints %}<div class="alert alert-info py-2 mb-2"><strong>{{ ["","Concept hint","Approach hint","Pseudocode hint"][h.level] }}</strong><pre class="mb-0 mt-1" style="white-space:pre-wrap">{{ h.content }}</pre></div>{% endfor %}</div>
+  </div></div></div>
+  <div class="col-lg-7">
+    <div class="d-flex gap-2 mb-2">
+      <button id="btn-run" class="btn btn-outline-primary btn-sm">Run Code</button>
+      <button id="btn-submit" class="btn btn-primary btn-sm">Submit Solution</button>
+      <select id="theme" class="form-select form-select-sm w-auto ms-auto" aria-label="Editor theme"><option value="vs-dark">Dark editor</option><option value="vs">Light editor</option></select>
+      <button id="btn-reset" class="btn btn-outline-secondary btn-sm">Reset Code</button>
+    </div>
+    <div id="editor" class="border rounded" style="height:420px"></div>
+    <div class="card cc-card mt-3"><div class="card-body"><h2 class="h6">Results</h2><div id="results" class="small text-secondary">Run your code to see results here.</div></div></div>
+    <div class="card cc-card mt-3"><div class="card-body"><h2 class="h6">Your submissions</h2><div id="history" class="small text-secondary">Loading...</div></div></div>
+  </div>
+</div>
+<script id="cfg" type="application/json">{{ cfg|tojson }}</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+<script src="{{ url_for('static', filename='js/workspace.js') }}"></script>
+</main>{% endblock %}

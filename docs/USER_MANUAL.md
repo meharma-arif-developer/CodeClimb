@@ -1,0 +1,6 @@
+# User manual
+## Students
+1. **Register** from Get Started, then log in. 2. Open **Courses**, choose the C++ course, read a lesson and press **Mark as completed**. 3. Open **Practice**, choose a challenge. 4. Write code in the editor. **Run Code** tests the sample cases only; **Submit Solution** tests everything and saves the result. **Reset Code** restores the starter code. 5. **Get next hint** reveals Concept, then Approach, then Pseudocode. 6. Follow progress in **Dashboard**, **My Progress**, **Achievements**. 7. **Assessments**: press Start, solve the listed challenges before the timer ends, then Finish. 8. **Settings**: paste restriction (learning aid only) and leaderboard visibility (off by default).
+Forgot password: use the link on the login page.
+## Admins
+Create the admin with \`flask create-admin\`, log in, open the admin panel. **Courses, Topics, Lessons, Challenges, Test Cases, Hints, Achievements, Assessments**: New, Edit, Delete. Tick "Is hidden" on a test case to keep it secret. Content that students already submitted against cannot be deleted; untick "Is published" instead. **Students**: search, view, disable. **Submissions**: filter and read code. **Similarity**: compare flagged code and record a review (a flag is not proof). **Reports**: performance of every student.
